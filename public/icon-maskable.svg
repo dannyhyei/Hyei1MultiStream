@@ -1,0 +1,20 @@
+<svg width="512" height="512" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="hyei1-violet-m" x1="14" y1="14" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A78BFA" />
+      <stop offset="52%" stop-color="#7C3AED" />
+      <stop offset="100%" stop-color="#5B21B6" />
+    </linearGradient>
+    <linearGradient id="hyei1-core-m" x1="22" y1="20" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#DDD6FE" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" fill="#14161F" />
+  <g transform="translate(8.5, 8.5) scale(0.735)">
+    <path d="M11 36C8.5 29.5 13 21.5 23 18.5M53 28C55.5 34.5 51 42.5 41 45.5" stroke="url(#hyei1-violet-m)" stroke-width="3.2" stroke-linecap="round" />
+    <path d="M17 19V45M17 32H30M30 16V48M43 18V46" stroke="url(#hyei1-violet-m)" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M25.5 25.5L36.5 32L25.5 38.5V25.5Z" fill="url(#hyei1-core-m)" />
+    <path d="M49 21C51.8 24.2 53 28 53 32M53 16C57 20.5 59 26 59 32" stroke="#C4B5FD" stroke-width="2.6" stroke-linecap="round" />
+  </g>
+</svg>

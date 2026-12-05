@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import {
   BatteryCharging,
   Camera,
+  Download,
   HardDrive,
   Home,
   Mic,
@@ -56,6 +57,8 @@ interface MobileStudioProps {
   onUpdateEncoder: (patch: Partial<EncoderConfig>) => void;
   onUpdateAudioChannel: (id: string, patch: Partial<AudioChannel>) => void;
   onUpdateSettings: (patch: Partial<LocalSecuritySettings>) => void;
+  onOpenMobileGetApp?: () => void;
+  isPWAInstalled?: boolean;
 }
 
 export const MobileStudio: React.FC<MobileStudioProps> = ({
@@ -81,6 +84,8 @@ export const MobileStudio: React.FC<MobileStudioProps> = ({
   onUpdateEncoder,
   onUpdateAudioChannel,
   onUpdateSettings,
+  onOpenMobileGetApp,
+  isPWAInstalled = false,
 }) => {
   const [cameraLens, setCameraLens] = useState<'Front Wide (1080p)' | 'Rear Main (4K)'>('Front Wide (1080p)');
   const [landscapeMode, setLandscapeMode] = useState(false);
@@ -232,6 +237,26 @@ export const MobileStudio: React.FC<MobileStudioProps> = ({
                   ))}
                 </div>
               </div>
+
+              {onOpenMobileGetApp && (
+                <button
+                  type="button"
+                  onClick={onOpenMobileGetApp}
+                  className="w-full min-h-[48px] rounded-2xl border border-violet-500/35 bg-violet-500/10 hover:bg-violet-500/20 px-4 py-3 flex items-center justify-between text-left transition-colors"
+                >
+                  <div>
+                    <div className="text-xs font-semibold text-violet-700 dark:text-violet-300">
+                      {isPWAInstalled ? 'Android APK Build Guide' : 'Install on Phone / Android APK'}
+                    </div>
+                    <div className="text-[11px] text-slate-600 dark:text-slate-400">
+                      {isPWAInstalled
+                        ? 'Download local Flutter + Rust arm64-v8a build script'
+                        : 'Add standalone PWA to home screen or get APK build script'}
+                    </div>
+                  </div>
+                  <Download className="w-4 h-4 text-violet-500 shrink-0" />
+                </button>
+              )}
             </>
           )}
 

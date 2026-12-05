@@ -9,6 +9,7 @@ import {
   stopSingleDestination,
   validateDestinationInput,
 } from './streamEngine';
+import { buildAndroidApkScript, getMobileLaunchUrl, SHARED_APP_ORIGIN } from './mobileDistribution';
 import type { DestinationProfile, EncoderConfig } from './types';
 
 const baseEncoder: EncoderConfig = {
@@ -135,4 +136,16 @@ test('stopSingleDestination and simulateDestinationFault isolate failures withou
 test('formatDuration outputs zero-padded HH:MM:SS', () => {
   assert.equal(formatDuration(0), '00:00:00');
   assert.equal(formatDuration(3665), '01:01:05');
+});
+
+test('getMobileLaunchUrl resolves hosted origin and replaces localhost with shared app origin', () => {
+  assert.equal(getMobileLaunchUrl('http://localhost:3000'), `${SHARED_APP_ORIGIN}/?autostart=mobile`);
+  assert.equal(getMobileLaunchUrl('https://stream.example.org/'), 'https://stream.example.org/?autostart=mobile');
+});
+
+test('buildAndroidApkScript emits reproducible cargo-ndk and flutter split-abi build commands', () => {
+  const script = buildAndroidApkScript();
+  assert.match(script, /cargo ndk -t arm64-v8a/);
+  assert.match(script, /flutter build apk --release --split-per-abi/);
+  assert.match(script, /sha256sum app-arm64-v8a-release\.apk/);
 });

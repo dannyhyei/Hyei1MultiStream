@@ -23,12 +23,14 @@ interface ProjectWebsiteProps {
   onLaunchDesktop: () => void;
   onLaunchMobile: () => void;
   onOpenAssistant: () => void;
+  onOpenMobileGetApp: () => void;
 }
 
 export const ProjectWebsite: React.FC<ProjectWebsiteProps> = ({
   onLaunchDesktop,
   onLaunchMobile,
   onOpenAssistant,
+  onOpenMobileGetApp,
 }) => {
   const [heroImgFailed, setHeroImgFailed] = useState(false);
   const [platformFilter, setPlatformFilter] = useState<'all' | 'rtmps' | 'vertical'>('all');
@@ -104,12 +106,14 @@ export const ProjectWebsite: React.FC<ProjectWebsiteProps> = ({
             >
               Preview Mobile UI
             </button>
-            <a
-              href="#download"
-              className="px-4 py-3 text-sm font-medium text-violet-600 dark:text-violet-400 hover:underline whitespace-nowrap"
+            <button
+              type="button"
+              onClick={onOpenMobileGetApp}
+              className="px-4 py-3 rounded-xl border border-violet-500/35 bg-violet-500/10 hover:bg-violet-500/20 text-violet-700 dark:text-violet-300 text-sm font-semibold transition-colors whitespace-nowrap flex items-center gap-2"
             >
-              View Release Packages
-            </a>
+              <Download className="w-4 h-4" />
+              <span>Install Phone App / APK</span>
+            </button>
           </div>
         </div>
 
@@ -379,6 +383,19 @@ export const ProjectWebsite: React.FC<ProjectWebsiteProps> = ({
                   </li>
                 ))}
               </ul>
+
+              {item.osFamily === 'Mobile' && (
+                <div className="pt-2 border-t border-slate-200 dark:border-white/10">
+                  <button
+                    type="button"
+                    onClick={onOpenMobileGetApp}
+                    className="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Install Phone App / APK Guide</span>
+                  </button>
+                </div>
+              )}
             </div>
           ))}
         </div>

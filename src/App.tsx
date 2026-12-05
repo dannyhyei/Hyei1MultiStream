@@ -21,7 +21,9 @@ import { DesktopStudio, type DesktopTab } from './components/DesktopStudio';
 import { DestinationModal } from './components/DestinationModal';
 import { GeminiAssistantDrawer } from './components/GeminiAssistantDrawer';
 import { MobileStudio, type MobileTab } from './components/MobileStudio';
+import { MobileGetAppModal } from './components/MobileGetAppModal';
 import { ProjectWebsite } from './components/ProjectWebsite';
+import { useOnlineStatus, usePWAInstall } from './hooks/usePWAInstall';
 
 type WorkspaceMode = 'website' | 'desktop' | 'mobile';
 
@@ -97,6 +99,10 @@ export default function App() {
 
   const [addModalOpen, setAddModalOpen] = useState(false);
   const [assistantOpen, setAssistantOpen] = useState(false);
+  const [mobileGetAppOpen, setMobileGetAppOpen] = useState(false);
+
+  const { isInstalled: isPWAInstalled } = usePWAInstall();
+  const isOnline = useOnlineStatus();
 
   // Sync Tailwind .dark class on <html>
   useEffect(() => {
@@ -387,6 +393,15 @@ export default function App() {
         </div>
       </div>
 
+      {!isOnline && (
+        <div
+          role="status"
+          className="border-b border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-200 px-4 py-2 text-center text-xs font-medium"
+        >
+          Offline mode — Cached studio views and local SQLite/storage settings remain accessible on your device.
+        </div>
+      )}
+
       {/* Main Content */}
       <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6">
         {workspace === 'website' && (
@@ -394,6 +409,7 @@ export default function App() {
             onLaunchDesktop={() => setWorkspace('desktop')}
             onLaunchMobile={() => setWorkspace('mobile')}
             onOpenAssistant={() => setAssistantOpen(true)}
+            onOpenMobileGetApp={() => setMobileGetAppOpen(true)}
           />
         )}
 
@@ -506,6 +522,8 @@ export default function App() {
               )
             }
             onUpdateSettings={(patch) => setSettings((prev) => ({ ...prev, ...patch }))}
+            onOpenMobileGetApp={() => setMobileGetAppOpen(true)}
+            isPWAInstalled={isPWAInstalled}
           />
         )}
       </main>
@@ -570,6 +588,11 @@ export default function App() {
       <GeminiAssistantDrawer
         open={assistantOpen}
         onClose={() => setAssistantOpen(false)}
+      />
+
+      <MobileGetAppModal
+        open={mobileGetAppOpen}
+        onClose={() => setMobileGetAppOpen(false)}
       />
     </div>
   );
