@@ -1,0 +1,6 @@
+{
+  "name": "Hyei1MultiStream",
+  "description": "One Stream. Every Platform. Your Device. Independent open-source local-first multistreaming studio by Dannyhyei.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
